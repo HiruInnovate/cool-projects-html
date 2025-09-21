@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maa Durga Glow & Aarti</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      font-family: sans-serif;
+    }
+    .durga-container {
+      position: relative;
+    }
+    .durga-img {
+      width: 420px;
+      filter: brightness(0) drop-shadow(0 0 30px #ff0000);
+      transition: filter 2s ease;
+    }
+    .durga-img.glow {
+      filter: brightness(1) drop-shadow(0 0 40px #ff4444) drop-shadow(0 0 60px #ffcc00);
+    }
+    .flower {
+      position: fixed;
+      pointer-events: none;
+      font-size: 24px;
+      z-index: 1000;
+    }
+    .diya {
+      position: absolute;
+      right: 40px;
+      bottom: 40px;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 50% 30%, #ffdd55, #cc6600);
+      border-radius: 50%;
+      box-shadow: 0 0 20px 10px rgba(255,180,50,0.6);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    .flame {
+      width: 16px;
+      height: 28px;
+      background: radial-gradient(ellipse at center, #ff0, #ff4500);
+      border-radius: 50% 50% 50% 50%;
+      animation: flicker 0.2s infinite;
+    }
+    @keyframes flicker {
+      0% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .cursor-diya {
+      position: fixed;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 50% 30%, #ffdd55, #cc6600);
+      border-radius: 50%;
+      box-shadow: 0 0 20px 10px rgba(255,180,50,0.6);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+    }
+    .panel {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel button {
+      padding: 8px 14px;
+      background: #222;
+      color: #ffd700;
+      border: 1px solid #555;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .incense {
+      position: absolute;
+      bottom: 120px;
+      right: 40px;
+      width: 12px;
+      height: 60px;
+      background: #663300;
+      border-radius: 4px;
+    }
+    .smoke {
+      position: absolute;
+      bottom: 180px;
+      right: 42px;
+      width: 10px;
+      height: 10px;
+      background: rgba(200,200,200,0.5);
+      border-radius: 50%;
+      animation: rise 3s infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity:0.6; }
+      50% { transform: translateY(-40px) scale(1.3); opacity:0.3; }
+      100% { transform: translateY(-80px) scale(1.5); opacity:0; }
+    }
+    .firework {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: transparent;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="durga-container">
+    <img src="maa1.jpg" alt="Maa Durga" class="durga-img" id="durgaImg">
+  </div>
+  <div class="diya" id="diyaBtn">
+    <div class="flame"></div>
+  </div>
+  <div class="incense"></div>
+  <div class="smoke"></div>
+
+  <!-- Aarti Panel -->
+  <div class="panel">
+    <button id="btnGhanta">Ring Ghanta</button>
+    <button id="btnShankh">Blow Shankha</button>
+    <button id="btnFireworks">Fireworks</button>
+  </div>
+
+  <script>
+    const durgaImg = document.getElementById('durgaImg');
+    window.addEventListener('load', () => {
+      setTimeout(() => durgaImg.classList.add('glow'), 500);
+    });
+
+    // Flowers falling effect
+    const flowerEmojis = ['\uD83C\uDF38','\uD83C\uDF3A','\uD83C\uDF3B','\uD83C\uDF37'];
+    let flowerInterval = null;
+    function spawnFlower(x) {
+      const f = document.createElement('div');
+      f.className = 'flower';
+      f.style.left = (x || (Math.random() * window.innerWidth)) + 'px';
+      f.style.top = '-40px';
+      f.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+      f.style.fontSize = (20 + Math.random() * 16) + 'px';
+      document.body.appendChild(f);
+      const duration = 4000 + Math.random()*2000;
+      const endX = parseFloat(f.style.left) + (Math.random()*120 - 60);
+      f.animate([
+        { top: '-40px', left: f.style.left, opacity: 1 },
+        { top: (window.innerHeight + 40) + 'px', left: endX + 'px', opacity: 0.9 }
+      ], { duration, easing: 'linear' }).onfinish = () => f.remove();
+    }
+    durgaImg.addEventListener('mouseenter', () => {
+      flowerInterval = setInterval(() => spawnFlower(), 500);
+    });
+    durgaImg.addEventListener('mouseleave', () => {
+      clearInterval(flowerInterval);
+      flowerInterval = null;
+    });
+
+    // Diya cursor
+    const diyaBtn = document.getElementById('diyaBtn');
+    let diyaCursor = null;
+    diyaBtn.addEventListener('click', () => {
+      if (diyaCursor) {
+        diyaCursor.remove();
+        diyaCursor = null;
+        document.body.style.cursor = 'default';
+      } else {
+        diyaCursor = document.createElement('div');
+        diyaCursor.className = 'cursor-diya';
+        const flame = document.createElement('div');
+        flame.className = 'flame';
+        diyaCursor.appendChild(flame);
+        document.body.appendChild(diyaCursor);
+        document.body.style.cursor = 'none';
+        document.addEventListener('mousemove', e => {
+          if (diyaCursor) {
+            diyaCursor.style.left = (e.pageX - 35) + 'px';
+            diyaCursor.style.top = (e.pageY - 35) + 'px';
+          }
+        });
+      }
+    });
+
+    // Aarti panel actions
+    document.getElementById('btnGhanta').addEventListener('click', () => {
+      alert('🔔 Ghanta Bajao!');
+    });
+    document.getElementById('btnShankh').addEventListener('click', () => {
+      alert('📯 Shankh Naad!');
+    });
+
+    // Fireworks effect
+    function createFirework(x, y) {
+      for (let i = 0; i < 20; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'firework';
+        spark.style.left = x + 'px';
+        spark.style.top = y + 'px';
+        spark.style.background = `hsl(${Math.random()*360},100%,60%)`;
+        document.body.appendChild(spark);
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = 100 + Math.random()*100;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        spark.animate([
+          { transform: 'translate(0,0)', opacity:1 },
+          { transform: `translate(${dx}px,${dy}px)`, opacity:0 }
+        ], { duration: 1200 + Math.random()*600, easing:'ease-out' }).onfinish = ()=> spark.remove();
+      }
+    }
+    document.getElementById('btnFireworks').addEventListener('click', () => {
+      const interval = setInterval(()=>{
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * (window.innerHeight/2);
+        createFirework(x,y);
+      },500);
+      setTimeout(()=>clearInterval(interval),4000);
+    });
+  </script>
+</body>
+</html>
