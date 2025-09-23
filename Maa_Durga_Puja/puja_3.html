@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Durga Puja Login</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: url("Maa_durga_3.jpg") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  /* Dark overlay */
+  body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+  }
+
+  .login-box {
+    position: relative;
+    z-index: 1;
+    width: 300px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 0 20px gold, 0 0 40px orange;
+    text-align: center;
+  }
+
+  .login-box h2 {
+    margin-bottom: 20px;
+    color: #b22222;
+    text-shadow: 0 0 10px gold;
+  }
+
+  .login-box input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+
+  /* Wrong password red effect */
+  .wrong {
+    border: 2px solid red !important;
+    animation: shake 0.3s ease;
+  }
+
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+  }
+
+  #loginBtn {
+    width: 100%;
+    padding: 10px;
+    background: crimson;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  #loginBtn:hover {
+    background: darkred;
+  }
+
+  /* Flying animation */
+  .fly-right {
+    transform: translateX(400px) rotate(45deg);
+    opacity: 0;
+  }
+  .fly-left {
+    transform: translateX(-400px) rotate(-45deg);
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="login-box">
+  <h2>🔱 Durga Puja Login 🔱</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button id="loginBtn">Login</button>
+</div>
+
+<script>
+  const loginBtn = document.getElementById("loginBtn");
+  const passwordField = document.getElementById("password");
+
+  loginBtn.addEventListener("click", () => {
+    const username = document.getElementById("username").value;
+    const password = passwordField.value;
+
+    // ✅ Correct credentials (for demo: user=admin, pass=puja)
+    if (username === "admin" && password === "puja") {
+      alert("🎉 Welcome! Subho Durga Puja!");
+      passwordField.classList.remove("wrong"); // reset state
+    } else {
+      // ❌ Wrong password → Button flies away
+      let direction = Math.random() > 0.5 ? "fly-right" : "fly-left";
+      loginBtn.classList.add(direction);
+
+      // ❌ Highlight password box red
+      passwordField.classList.add("wrong");
+
+      // Reset button after animation so user can try again
+      setTimeout(() => {
+        loginBtn.classList.remove(direction);
+      }, 1000);
+
+      // Reset password red effect after a moment
+      setTimeout(() => {
+        passwordField.classList.remove("wrong");
+      }, 800);
+    }
+  });
+</script>
+
+</body>
+</html>

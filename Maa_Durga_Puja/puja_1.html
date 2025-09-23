@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Maa Durga Divine Animation</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    text-align: center;
+    font-family: sans-serif;
+  }
+
+  /* Durga Image Fade-In + Glow */
+  #durga {
+    width: 400px;
+    margin-top: 30px;
+    opacity: 0;
+    filter: drop-shadow(0 0 25px gold) drop-shadow(0 0 50px orange);
+    animation: fadeInGlow 5s forwards;
+  }
+
+  @keyframes fadeInGlow {
+    0% { opacity: 0; transform: scale(0.9); }
+    50% { opacity: 0.6; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Flower Icon (Click to shower) */
+  #flower-icon {
+    width: 80px;
+    margin-top: 20px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 10px red);
+    transition: transform 0.3s;
+  }
+  #flower-icon:hover {
+    transform: scale(1.2);
+  }
+
+  /* Hibiscus falling */
+  .hibiscus {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.9;
+    animation: fallHibiscus linear forwards;
+    filter: drop-shadow(0 0 6px crimson);
+  }
+
+  @keyframes fallHibiscus {
+    0% {
+      transform: translateY(-100px) translateX(0) rotate(0deg);
+      opacity: 1;
+    }
+    25% {
+      transform: translateY(25vh) translateX(40px) rotate(90deg);
+      opacity: 0.9;
+    }
+    50% {
+      transform: translateY(50vh) translateX(-40px) rotate(180deg);
+      opacity: 0.8;
+    }
+    75% {
+      transform: translateY(75vh) translateX(30px) rotate(270deg);
+      opacity: 0.6;
+    }
+    100% {
+      transform: translateY(100vh) translateX(-30px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Pancha Pradeep on Mouse */
+  #pradeep {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, gold 35%, orange 60%, transparent 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 20px gold, 0 0 40px orange, 0 0 60px red;
+    animation: flicker 0.2s infinite alternate;
+    z-index: 1000;
+  }
+
+  @keyframes flicker {
+    from { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+    to { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Maa Durga Image -->
+  <img id="durga" src="MaaDurga_1.jpg" alt="Maa Durga">
+
+  <!-- Flower Icon -->
+  <div>
+    <img id="flower-icon" src="flower.png" alt="Flower Icon">
+  </div>
+
+  <!-- Pradeep (follows mouse) -->
+  <div id="pradeep"></div>
+
+<script>
+  // Pancha Pradeep follows mouse
+  const pradeep = document.getElementById('pradeep');
+  document.addEventListener('mousemove', (e) => {
+    pradeep.style.left = e.pageX + 'px';
+    pradeep.style.top = e.pageY + 'px';
+  });
+
+  // Hibiscus Shower
+  const flowerBtn = document.getElementById('flower-icon');
+  flowerBtn.addEventListener('click', () => {
+    for (let i = 0; i < 25; i++) {
+      let hibiscus = document.createElement('img');
+      hibiscus.src = "hibiscus.png";
+      hibiscus.className = "hibiscus";
+
+      // Random position at top
+      hibiscus.style.left = Math.random() * window.innerWidth + "px";
+      hibiscus.style.top = "-60px";
+
+      // Random size & animation
+      let size = 30 + Math.random() * 40; // 30px to 70px
+      hibiscus.style.width = size + "px";
+      hibiscus.style.animationDuration = (3 + Math.random() * 3) + "s";
+      hibiscus.style.animationDelay = (Math.random() * 1.5) + "s";
+
+      document.body.appendChild(hibiscus);
+
+      // Remove after fall
+      hibiscus.addEventListener('animationend', () => hibiscus.remove());
+    }
+  });
+</script>
+
+</body>
+</html>

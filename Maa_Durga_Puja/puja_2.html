@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Durga Puja</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  /* Durga Image Fade In */
+  #durga {
+    width: 400px;
+    margin-top: 30px;
+    opacity: 0;
+    filter: drop-shadow(0 0 25px gold) drop-shadow(0 0 50px orange);
+    animation: fadeIn 4s forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Happy Durga Puja Text */
+  #greeting {
+    font-size: 50px;
+    font-weight: bold;
+    color: gold;
+    text-shadow: 0 0 15px red, 0 0 30px orange, 0 0 60px gold;
+    margin-top: 20px;
+    opacity: 0;
+    animation: glowText 3s forwards;
+    animation-delay: 4s; /* after image */
+  }
+
+  @keyframes glowText {
+    0% { opacity: 0; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Fireworks Canvas */
+  #fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    animation: showFireworks 1s forwards;
+    animation-delay: 7s; /* after text */
+  }
+
+  @keyframes showFireworks {
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Maa Durga Image -->
+  <img id="durga" src="Maa_Durga_4.png" alt="Maa Durga">
+
+  <!-- Greeting Text -->
+  <div id="greeting">Happy Durga Puja</div>
+
+  <!-- Fireworks -->
+  <canvas id="fireworks"></canvas>
+
+<script>
+/* Fireworks Animation */
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function random(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+function createFirework(x, y) {
+  const colors = ["#ff4747", "#ffd700", "#ff69b4", "#00ffff", "#ff8c00"];
+  let count = 80;
+  while (count--) {
+    particles.push({
+      x: x,
+      y: y,
+      angle: random(0, Math.PI * 2),
+      speed: random(2, 7),
+      radius: random(2, 4),
+      life: 100,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    let p = particles[i];
+    let vx = Math.cos(p.angle) * p.speed;
+    let vy = Math.sin(p.angle) * p.speed + 0.1; // gravity
+    p.x += vx;
+    p.y += vy;
+    p.life--;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+
+    if (p.life <= 0) particles.splice(i, 1);
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+// Start fireworks after greeting appears
+setTimeout(() => {
+  setInterval(() => {
+    let x = random(200, canvas.width - 200);
+    let y = random(100, canvas.height / 2);
+    createFirework(x, y);
+  }, 1000);
+}, 7000); // after text shown
+</script>
+
+</body>
+</html>
